@@ -45,8 +45,8 @@ local function dump(t, max_level, cur_level)
     if type(t) == "table" and cur_level <= max_level then
         local s = "{\n"
         for k, v in pairs(t) do
-            if type(k) ~= "number" then k = "\"" .. k .. "\"" end
-            s = s ..  string.rep(" ", cur_level * INDENT) .. "[" .. k .. "] = " .. dump(v, max_level, cur_level + 1) .. ",\n"
+            local key = (type(k) == "number") and tostring(k) or ("\"" .. tostring(k) .. "\"")
+            s = s ..  string.rep(" ", cur_level * INDENT) .. "[" .. key .. "] = " .. dump(v, max_level, cur_level + 1) .. ",\n"
         end
         return s .. string.rep(" ", (cur_level - 1) * INDENT) .. "}"
     else
